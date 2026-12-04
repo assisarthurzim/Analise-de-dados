@@ -1,18 +1,13 @@
+import os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-st.set_page_config(page_title="Painel IQVU - Belo Horizonte", layout="wide")
+st.set_page_config(page_title="Transporte Coletivo BH", layout="wide")
 
-df = pd.read_csv("dados_transporte_bh.csv", sep=";")
-df.columns = df.columns.str.strip()
-df["LINHA"] = df["LINHA"].astype(str).str.strip()
-df = df[~df["PC"].isin([0, 3])]
-viagens = df.groupby("LINHA").size().reset_index(name="viagens")
-top_10_viagens = viagens.sort_values(by="viagens", ascending=False).head(10)
-print(top_10_viagens)
+caminho_csv = os.path.join(os.path.dirname(__file__), "dados_transporte_bh.csv")
 
-df = pd.read_csv("dados_transporte_bh.csv", sep=";")
+df = pd.read_csv(caminho_csv, sep=";")
 df.columns = df.columns.str.strip()
 df["LINHA"] = df["LINHA"].astype(str).str.strip()
 df = df[~df["PC"].isin([0, 3])]
@@ -44,6 +39,3 @@ st.markdown("---")
 st.caption(
     "Fonte dos dados: dados abertos da Prefeitura de Belo Horizonte, https://pbh.gov.br."
 )
-
-
-
